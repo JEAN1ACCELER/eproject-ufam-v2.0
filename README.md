@@ -27,6 +27,275 @@ Este repositório é o trabalho acadêmico da disciplina **Engenharia de Softwar
 - Registro de presença em reuniões.
 - Notificações, perfil e preferências de aparência e modo de foco.
 
+## Diagramas
+
+Os diagramas abaixo representam os modelos Room, serviços e ações disponíveis no aplicativo. Os dados são persistidos localmente.
+
+### Diagrama de classes
+
+```mermaid
+classDiagram
+    direction TB
+
+    class UserEntity {
+        +Long id
+        +String name
+        +String email
+        +UserRole role
+        +String department
+    }
+    class PasswordCredentialEntity {
+        +String email
+        +String saltHex
+        +String passwordHashHex
+    }
+    class ProjectEntity {
+        +Long id
+        +Long ownerId
+        +String title
+        +ProjectCategory category
+        +ProjectStatus status
+        +Long targetDeadline
+    }
+    class TaskEntity {
+        +Long id
+        +Long projectId
+        +String title
+        +TaskStatus status
+        +TaskPriority priority
+        +Long dueDate
+    }
+    class EditalEntity {
+        +Long id
+        +String code
+        +String title
+        +EditalStatus status
+        +Boolean isFollowed
+        +Long linkedProjectId
+    }
+    class ProjectDocumentEntity {
+        +Long id
+        +Long projectId
+        +Long authorId
+        +String fileName
+        +DocumentType docType
+        +String uriString
+    }
+    class MeetingAttendanceEntity {
+        +Long id
+        +Long projectId
+        +Long userId
+        +String participantName
+        +String meetingTopic
+        +Long meetingDate
+    }
+    class AppNotificationEntity {
+        +Long id
+        +Long userId
+        +String title
+        +NotificationCategory category
+        +Boolean isRead
+    }
+    class UserResponseDto {
+        +Long id
+        +String name
+        +String email
+        +UserRole role
+    }
+    class EProjectDatabase {
+        +userDao()
+        +projectDao()
+        +taskDao()
+        +editalDao()
+        +documentDao()
+        +attendanceDao()
+        +notificationDao()
+    }
+    class EProjectViewModel
+    class AuthService
+    class ProjectService
+    class TaskService
+    class EditalService
+    class DocumentReportService
+    class AttendanceService
+    class NotificationService
+    class AdminService
+    class UserDao {
+        <<DAO>>
+    }
+    class ProjectDao {
+        <<DAO>>
+    }
+    class TaskDao {
+        <<DAO>>
+    }
+    class EditalDao {
+        <<DAO>>
+    }
+    class DocumentDao {
+        <<DAO>>
+    }
+    class AttendanceDao {
+        <<DAO>>
+    }
+    class NotificationDao {
+        <<DAO>>
+    }
+    class UserRole {
+        <<enumeration>>
+        ORIENTADOR
+        ORIENTANDO
+        COORDENADOR
+        ADMINISTRADOR
+    }
+    class ProjectStatus {
+        <<enumeration>>
+        PLANEJADO
+        EM_ANDAMENTO
+        CONCLUIDO
+        SUSPENSO
+        CANCELADO
+    }
+    class ProjectCategory {
+        <<enumeration>>
+        PESQUISA
+        EXTENSAO
+        ENSINO
+        INOVACAO
+    }
+    class TaskStatus {
+        <<enumeration>>
+        PENDENTE
+        EM_ANDAMENTO
+        CONCLUIDA
+        CANCELADA
+    }
+    class TaskPriority {
+        <<enumeration>>
+        ALTA
+        MEDIA
+        BAIXA
+    }
+    class EditalStatus {
+        <<enumeration>>
+        ABERTO
+        EM_BREVE
+        ENCERRADO
+    }
+    class DocumentType {
+        <<enumeration>>
+        PROJETO_PDF
+        RELATORIO_PARCIAL
+        ATA_REUNIAO
+        DECLARACAO
+        OUTRO
+    }
+    class NotificationCategory {
+        <<enumeration>>
+        PRAZO
+        PROJETO
+        TAREFA
+        EDITAL
+        SISTEMA
+    }
+
+    UserEntity "1" --> "1" PasswordCredentialEntity : credencial por email
+    UserEntity "1" --> "0..*" ProjectEntity : ownerId
+    ProjectEntity "1" *-- "0..*" TaskEntity : projectId
+    ProjectEntity "1" *-- "0..*" ProjectDocumentEntity : projectId
+    ProjectEntity "1" *-- "0..*" MeetingAttendanceEntity : projectId
+    EditalEntity "0..*" --> "0..1" ProjectEntity : linkedProjectId
+    UserEntity "1" ..> "0..*" AppNotificationEntity : userId
+    UserEntity ..> UserResponseDto : mapeamento seguro
+    UserEntity ..> UserRole
+    ProjectEntity ..> ProjectStatus
+    TaskEntity ..> TaskStatus
+
+    EProjectViewModel --> AuthService
+    EProjectViewModel --> ProjectService
+    EProjectViewModel --> TaskService
+    EProjectViewModel --> EditalService
+    EProjectViewModel --> DocumentReportService
+    EProjectViewModel --> AttendanceService
+    EProjectViewModel --> NotificationService
+    EProjectViewModel --> AdminService
+    EProjectViewModel --> EProjectDatabase
+
+    AuthService --> UserDao
+    AuthService --> NotificationDao
+    ProjectService --> ProjectDao
+    ProjectService --> NotificationDao
+    TaskService --> TaskDao
+    TaskService --> ProjectDao
+    EditalService --> EditalDao
+    DocumentReportService --> DocumentDao
+    DocumentReportService --> NotificationDao
+    AttendanceService --> AttendanceDao
+    NotificationService --> NotificationDao
+    AdminService --> UserDao
+    EProjectDatabase ..> UserDao : fornece
+    EProjectDatabase ..> ProjectDao : fornece
+    EProjectDatabase ..> TaskDao : fornece
+    EProjectDatabase ..> EditalDao : fornece
+    EProjectDatabase ..> DocumentDao : fornece
+    EProjectDatabase ..> AttendanceDao : fornece
+    EProjectDatabase ..> NotificationDao : fornece
+```
+
+### Diagrama de casos de uso
+
+```mermaid
+flowchart LR
+    visitante["Visitante"]
+    usuario["Usuário autenticado"]
+    orientador["Orientador / Docente"]
+    orientando["Orientando / Bolsista"]
+    coordenador["Coordenador"]
+    administrador["Administrador"]
+
+    subgraph app["E-Project UFAM"]
+        cadastro(["Criar conta"])
+        login(["Entrar"])
+        demo(["Acessar demonstração"])
+        painel(["Consultar painel"])
+        projetos(["Criar e acompanhar projetos"])
+        tarefas(["Criar, consultar e atualizar tarefas"])
+        editais(["Consultar e acompanhar editais"])
+        documentos(["Anexar documentos e gerar relatório PDF"])
+        presenca(["Registrar presença em reunião"])
+        notificacoes(["Consultar notificações"])
+        perfil(["Atualizar perfil e preferências"])
+        sair(["Encerrar sessão"])
+        usuarios(["Consultar usuários e gerenciar papéis"])
+        visaoGeral(["Consultar visão geral dos projetos"])
+    end
+
+    visitante --> cadastro
+    visitante --> login
+    visitante --> demo
+
+    usuario --> painel
+    usuario --> projetos
+    usuario --> tarefas
+    usuario --> editais
+    usuario --> documentos
+    usuario --> presenca
+    usuario --> notificacoes
+    usuario --> perfil
+    usuario --> sair
+
+    orientador -. especialização .-> usuario
+    orientando -. especialização .-> usuario
+    coordenador -. especialização .-> usuario
+    administrador -. especialização .-> usuario
+
+    coordenador --> visaoGeral
+    administrador --> visaoGeral
+    administrador --> usuarios
+```
+
+O acesso a projetos e tarefas é limitado conforme o perfil e a propriedade do projeto. Coordenadores e administradores podem consultar uma visão mais ampla; a gestão de papéis é restrita ao administrador.
+
 ## Tecnologias
 
 - Kotlin
