@@ -31,6 +31,8 @@ Este repositório é o trabalho acadêmico da disciplina **Engenharia de Softwar
 
 Os diagramas abaixo representam os modelos Room, serviços e ações disponíveis no aplicativo. Os dados são persistidos localmente.
 
+Para requisitos funcionais e não funcionais, diagramas adicionais de sequência e atividades, modelo ER e rastreabilidade entre requisitos e dados, consulte [Requisitos e modelagem](./docs/REQUISITOS_E_MODELAGEM.md).
+
 ### Diagrama de classes
 
 ```mermaid
