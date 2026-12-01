@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">E-Project</string>
+    <string name="institutional_subtitle">UFAM • ICET • Gestão Acadêmica</string>
+    <string name="institutional_notice">Camada de organização e acompanhamento acadêmico. Submissões e protocolos oficiais permanecem no E-campus e SEI.</string>
+    <string name="local_sync_notice">Armazenamento local SQLite ativo. Dados do MVP não são sincronizados automaticamente com servidores institucionais da UFAM.</string>
+</resources>
