@@ -33,6 +33,8 @@ Os diagramas abaixo representam os modelos Room, serviços e ações disponívei
 
 Para requisitos funcionais e não funcionais, diagramas adicionais de sequência e atividades, modelo ER e rastreabilidade entre requisitos e dados, consulte [Requisitos e modelagem](./docs/REQUISITOS_E_MODELAGEM.md).
 
+As seções acadêmicas **3. Diagramas UML**, **4. Arquitetura**, **5. Padrões de Projeto** e **6. Prototipação das Telas** estão documentadas em [UML, arquitetura, padrões e prototipação](./docs/UML_ARQUITETURA_PADROES.md). As imagens usadas na seção 6 estão versionadas em `docs/images/prototipos/`.
+
 ### Diagrama de classes
 
 ```mermaid
@@ -328,6 +330,14 @@ app/src/main/java/com/example/
 - Android Studio ou Android SDK configurado.
 - Android SDK Platform 36 e Build-Tools 36.0.0.
 - Windows: use o `gradlew.bat` incluído; não é necessário instalar Gradle globalmente.
+
+## Download do APK
+
+[Baixar E-Project.apk](https://github.com/JEAN1ACCELER/eproject-ufam-v2.0/raw/refs/heads/main/downloads/E-Project.apk) · [Arquivo no repositório](./downloads/E-Project.apk)
+
+- Versão: 1.0 (`com.eproject.ufam`), compilada do código atual.
+- Este é um APK de depuração assinado com chave debug, indicado para demonstração e testes; não é uma versão de produção da Play Store.
+- SHA-256: `49C52E93E33C6E6FF1A84C88576CA90B814D1A1D6E2C1FDF18E012E2C3A834EE`
 
 ## Executar
 
