@@ -10,6 +10,7 @@ Este repositório é o trabalho acadêmico da disciplina **Engenharia de Softwar
 - Ricky
 - Brayner
 - Gustavo
+- Luzineia
 
 ## Objetivos
 
