@@ -7,7 +7,7 @@ Este repositório é o trabalho acadêmico da disciplina **Engenharia de Softwar
 ## Integrantes
 
 - Jean Carlos
-- Ricky
+- Ricky Brendon
 - Brayner
 - Gustavo
 - Luzineia
